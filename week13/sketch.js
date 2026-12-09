@@ -15,6 +15,7 @@ async function setup() {
 
 function gotResults(results) {
   label = results[0].label;
+  console.log(results[0]);
 }
 
 function draw() {
