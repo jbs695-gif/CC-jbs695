@@ -5,7 +5,7 @@ let label = "";
 async function setup() {
   createCanvas(600,600);
 
-  model = await ml5.imageClassifier("teachablemachine.withgoogle.com/models/rDKTEpzF4/model.json");
+  model = await ml5.imageClassifier("teachablemachine.withgoogle.com/models/rDKTEpzF4/metadata.json");
 
   camera = createCapture(VIDEO);
   camera.hide();
