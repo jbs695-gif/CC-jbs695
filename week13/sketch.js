@@ -1,4 +1,3 @@
-
 let model;
 let camera;
 let label = "";
@@ -24,20 +23,22 @@ function draw() {
   textSize(32);
 
   if (label == "Happy") {
-    background("khaki");
-    text("You are happy.",300,280);
+    background(240,230,140);
+    text("You are happy.",300,490);
   }
 
   if (label == "Sad") {
-    background("lightblue");
-    text("You are sad.",300,280);
+    background(173,216,230);
+    text("You are sad.",300,490);
   }
 
   if (label == "Neutral") {
-    background("lightgray");
-    text("You feel nothing.",300,280);
+    background(211,211,211);
+    text("You feel nothing.",300,490);
   }
 
+  image(camera,60,50,480,360);
+
   textSize(16);
-  text("Am I right?",300,320);
+  text("Am I right?",300,530);
 }

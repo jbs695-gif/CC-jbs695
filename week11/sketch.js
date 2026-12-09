@@ -17,6 +17,7 @@
   // background(220);
 // } 
 
+//using melody demo as ref + guidance from LLM
 let data;
 let heights = [];
 let scaledSizes = [];
