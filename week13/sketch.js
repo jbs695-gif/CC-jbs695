@@ -22,29 +22,40 @@ function gotResults(results) {
 
 function draw() {
   background(220);
+  noTint();
 
-  if (camera) {
-    image(camera,50,50,500,375);
+  if (label == "Smiling") {
+    background(240,230,140);
+    tint(255,255,100);
   }
 
+  if (label == "Frowning") {
+    background(173,216,230);
+    tint(150,150,255);
+  }
+
+  if (label == "Neutral") {
+    background(211,211,211);
+    tint(180,180,180);
+  }
+
+  image(camera,50,50,500,375);
+  noTint();
+
+  fill(0);
   textAlign(CENTER);
   textSize(32);
-  fill(0);
 
   if (label == "Smiling") {
     text("You are happy.",300,490);
   }
 
-  else if (label == "Frowning") {
+  if (label == "Frowning") {
     text("You are sad.",300,490);
   }
 
-  else if (label == "Neutral") {
+  if (label == "Neutral") {
     text("You are bored.",300,490);
-  }
-
-  else {
-    text(label,300,490);
   }
 
   textSize(20);
