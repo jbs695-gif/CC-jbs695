@@ -1,11 +1,12 @@
 let sound, amp, cnv;
 let snowflakePositions = [];
-
+let mSound;
+const audioPath = 'media/let.mp3';
 async function setup() {
   cnv = createCanvas(600, 600);
 
   // turning mousepressed into a function to play the sound, w/ LLM guidance
-  cnv.mousePressed(playSound);
+  cnv.mousePressed(togglePlay);
 
   // the snowflake positions
   for (let x = 100; x < width; x += 130) {
@@ -16,19 +17,27 @@ async function setup() {
 
   // my attempt, w/ LLM guidance, to load the sound file
   try {
-    sound = await loadSound('media/let.mp3');
+    mSound = await loadSound(audioPath);
     amp = new p5.Amplitude();
-    sound.connect(amp);
+    mSound.connect(amp);
   } catch (err) {
     console.error("Could not load sound file:", err);
   }
 }
 
-function playSound() {
-  userStartAudio();
-
-  if (sound && !sound.isPlaying()) {
-    sound.loop();
+async function togglePlay() {
+  if (!mSound) return;
+  try {
+    await userStartAudio();
+    if (mSound.isPlaying()) {
+      mSound.pause();
+      playButton.html('Play');
+    } else {
+      mSound.loop();
+      playButton.html('Pause');
+    }
+  } catch (error) {
+    console.error('Playback error:', error);
   }
 }
 
