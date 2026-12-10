@@ -1,7 +1,7 @@
 let sound, amp, cnv;
 let snowflakePositions = [];
 let mSound;
-const audioPath = "media/let.mp3";
+const audioPath = "assets/let.mp3";
 async function setup() {
   cnv = createCanvas(600, 600);
 
