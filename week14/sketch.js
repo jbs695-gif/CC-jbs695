@@ -1,63 +1,24 @@
-let model;
-let camera;
-let label = "";
 
-async function setup() {
-  createCanvas(600,600);
+let centerColors = [];
 
-  model = await ml5.imageClassifier("https://teachablemachine.withgoogle.com/models/rDKTEpzF4/model.json");
-
-  camera = createCapture(VIDEO);
-  camera.size(500,375);
-  camera.hide();
-
-  model.classifyStart(camera, gotResults);
+function setup() {
+  let canvas = createCanvas(500, 500);
+  canvas.parent('week5-sketch'); // do not delete - links to your index.html pages (description)
+  
+  // Array of custom colors (flowery). I picked out the colors through testing. Wanted to add a lavander but decided on making that the background.
+  centerColors = [
+    color(255, 204, 0),   // Warm yellow
+    color(255, 100, 0),   // Sunburnt orange
+    color(255, 105, 180), // Pink
+    color(138, 43, 226)   // Purple
+  ];
 }
 
-function gotResults(results) {
-  if (results && results.length > 0) {
-    label = results[0].label;
-  }
-}
 
 function draw() {
-  background(220);
-  noTint();
+  background(255,209,220);
 
-  if (label == "Smiling") {
-    background(240,230,140);
-    tint(255,255,100);
-  }
-
-  if (label == "Frowning") {
-    background(173,216,230);
-    tint(150,150,255);
-  }
-
-  if (label == "Neutral") {
-    background(211,211,211);
-    tint(180,180,180);
-  }
-
-  image(camera,50,50,500,375);
-  noTint();
-
-  fill(0);
-  textAlign(CENTER);
-  textSize(32);
-
-  if (label == "Smiling") {
-    text("You are happy.",300,490);
-  }
-
-  if (label == "Frowning") {
-    text("You are sad.",300,490);
-  }
-
-  if (label == "Neutral") {
-    text("You are bored.",300,490);
-  }
-
-  textSize(20);
-  text("Am I right?",300,530);
-}
+  // Pick an array index based on the minute; this use of the minute() function is here is from tje
+  let colorIndex = minute() % centerColors.length;
+  fill(centerColors[colorIndex]);
+  ellipse(250, 250, 100, 100);
