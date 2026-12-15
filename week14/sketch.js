@@ -3,7 +3,7 @@ let centerColors = [];
 
 function setup() {
   let canvas = createCanvas(500, 500);
-  canvas.parent('week14-sketch'); // do not delete - links to your index.html pages (description)
+  canvas.parent('week14-sketch'); 
   
   // Array of custom colors (flowery). I picked out the colors through testing. Wanted to add a lavander but decided on making that the background.
   centerColors = [
