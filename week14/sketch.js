@@ -1,24 +1,75 @@
 
-let centerColors = [];
+
+//Array methods from class notes
+let pos = [];
 
 function setup() {
-  let canvas = createCanvas(500, 500);
-  canvas.parent('week14-sketch'); 
-  
-  // Array of custom colors (flowery). I picked out the colors through testing. Wanted to add a lavander but decided on making that the background.
-  centerColors = [
-    color(255, 204, 0),   // Warm yellow
-    color(255, 100, 0),   // Sunburnt orange
-    color(255, 105, 180), // Pink
-    color(138, 43, 226)   // Purple
-  ];
+  createCanvas(600, 600);
 }
 
-
 function draw() {
-  background(255,209,220);
+  background(180, 210, 235);
 
-  // Pick an array index based on the minute; this use of the minute() function is here is from tje
-  let colorIndex = minute() % centerColors.length;
-  fill(centerColors[colorIndex]);
-  ellipse(250, 250, 100, 100);
+// Draw each snowflake stored in the array
+  for (i=0; i<pos.length; i++) {
+      drawSnowflake(pos[i][0], pos[i][1], 50);
+  }
+  console.log(pos);
+}
+
+function mousePressed() {
+  pos.push([mouseX, mouseY]);
+}
+
+function keyPressed() {
+  pos.pop();
+  //pos.shift();
+}
+// Custom function to draw a snowflake centered at (x, y), designed w/ LLM guidance
+function drawSnowflake(x, y) {
+  push();            // Save transformation state
+  translate(x, y);   // Move origin to the snowflake position
+  stroke(255);
+  strokeWeight(2);
+
+  // 6-sided symmetry (PI / 3 radians = 60 degrees)
+  for (let a = 0; a < 6; a++) {
+    rotate(PI / 3);
+    line(0, 0, 0, 20);   // Main arm
+    line(0, 10, -5, 14); // Left branch
+    line(0, 10, 5, 14);  // Right branch
+  }
+
+  pop();             // Restore transformation state
+}
+
+//attempt at making a class
+class Snowflake {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.speed = 1; // Falling speed
+  }
+
+  // Updates the snowflake's position, using Melody's falling shapes notes + LLM for guidance
+  update() {
+    this.y += this.speed;
+  }
+
+  // Draws the snowflake
+  display() {
+    push();
+    translate(this.x, this.y);
+    stroke(255);
+    strokeWeight(2);
+
+    for (let a = 0; a < 6; a++) {
+      rotate(PI / 3);
+      line(0, 0, 0, 20);
+      line(0, 10, -5, 14);
+      line(0, 10, 5, 14);
+    }
+
+    pop();
+  }
+}
