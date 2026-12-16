@@ -23,27 +23,26 @@ function gotHands(results) {
 
 //my cute snow blue backdrop
 function draw() {
-background(180, 210, 235)
+   background(180, 210, 235)
 
-//track pointer fingertip
-if (hands.length > 0) {
-fingerX = width - hands[0].index_finger_tip.x
-fingerY = hands[0].index_finger_tip.y
+//tracking fingertip
+  if (hands.length > 0) {
+    fingerX = width - hands[0].keypoints[8].x
+    fingerY = hands[0].keypoints[8].y
   } else {
     fingerX = -100
     fingerY = -100
   }
-// Draw each snowflake stored in the array, from last sketch
-  for (i=0; i<pos.length; i++) {
-      drawSnowflake(pos[i][0], pos[i][1], 50)
+
+// Drawing each snowflake stored in the array, from my last sketch
+  for (let i=0; i<pos.length; i++) {
+    drawSnowflake(pos[i][0], pos[i][1], 50)
   }
-  console.log(pos)
 
-
-// Drawing a small dot for the interactivity, I want it to represent the fingertip
-noStroke()
-fill(255, 240, 170)
-circle(fingerX, fingerY, 10)
+// Drawing a small dot to represent the fingertip
+  noStroke()
+  fill(255, 240, 170)
+  circle(fingerX, fingerY, 10)
 }
 
 
