@@ -29,8 +29,19 @@ function keyPressed() {
 function drawSnowflake(x, y) {
   push();            // Save transformation state
   translate(x, y);   // Move origin to the snowflake position
+
+  //going to try and attempt a new interaction (like with proximity) using the the distance function
   stroke(255);
   strokeWeight(2);
+  let distance = dist(mouseX, mouseY, x, y);
+  if (distance < 70) {
+    stroke(255, 240, 170);
+    strokeWeight(3);
+    scale(1.5);
+  } else {
+    stroke(255);
+    strokeWeight(2);
+  }
 
   // 6-sided symmetry (PI / 3 radians = 60 degrees)
   for (let a = 0; a < 6; a++) {
