@@ -18,30 +18,30 @@
 // } 
 
 //using melody demo as ref + guidance from LLM
-let data;
-let heights = [];
-let scaledSizes = [];
+let data
+let heights = []
+let scaledSizes = []
 
 async function setup() {
-  createCanvas(600,600);
-  data = await loadTable('data/Species_clustering_classification.csv',',','header');
-  console.log(data);
-  heights = data.getColumn('height');
-  scaledSizes = data.getColumn('crown_width');
+  createCanvas(600,600)
+  data = await loadTable('data/Species_clustering_classification.csv',',','header')
+  console.log(data)
+  heights = data.getColumn('height')
+  scaledSizes = data.getColumn('crown_width')
 }
 
 function draw() {
-  background(230,240,230);
+  background(230,240,230)
 
   for (let i = 0; i < 20; i++) {
     let x = 20 + i * 29;
-    let y = 550 - heights[i * 5000] * 20;
+    let y = 550 - heights[i * 5000] * 20
 
-    stroke(120,90,60);
-    line(x,y,x,550);
+    stroke(120,90,60)
+    line(x,y,x,550)
 
-    noStroke();
-    fill(70,140,90);
-    circle(x,y,scaledSizes[i * 5000] * 5);
+    noStroke()
+    fill(70,140,90)
+    circle(x,y,scaledSizes[i * 5000] * 5)
   }
 }
